@@ -26,7 +26,7 @@ When the user names a conversation without its id, call `list_conversations` and
 - Where no EVRE view is shown (Claude Code), or the user asks for the result in the chat, call `get_conversation_result` with the `conversation_id` and locale. Give it in EVRE's order: score and basis, the speaker EVRE read as the user, the competencies, the moments with their quotes, the notes, the method stages, the next steps. When `score.overall` is null, give `score.verdict` and `score.basis` as they are.
 - If the call returns `MOMENTS_NOT_READY` or the result is not complete, call `get_conversation_status` and tell the user where the analysis is.
 
-A result with `partial` means EVRE could not read part of the conversation. Say so with the result.
+When `show_moments` or `get_conversation_status` returns `partial`, EVRE could not read part of the conversation. Say so with the result, as EVRE states it.
 
 ## 3. Answer follow-up questions
 

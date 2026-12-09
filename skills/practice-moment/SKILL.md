@@ -17,7 +17,7 @@ Set up a short practice of one moment from the user's own conversation. EVRE sup
 
 ## 1. Choose the moment
 
-You need a moment id. When the user has not chosen one, get the conversation's result and offer its moments by title. Ask which one in one question. A moment marked `improvement` is usually the most useful to practise, but the user chooses.
+You need a moment id. When the user has not chosen one, get the conversation's result and offer its moments by title. Ask which one in one question. A moment EVRE marks as something to improve (its `kind` in `get_conversation_result`, or `valence: "improvement"` in `get_moment`) is usually the most useful to practise, but the user chooses.
 
 ## 2. Read the practice context
 
