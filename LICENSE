@@ -1,0 +1,51 @@
+EVRE Plugin License
+
+Copyright (c) 2026 EVRE AI, Inc. All rights reserved.
+
+This license covers the files in this repository (the "Plugin"): the plugin
+manifest, the connection configuration, the workflow instructions ("skills"),
+the documentation and the brand assets. It does not cover the EVRE service,
+its servers, its analysis methods, its models, its data, its results or any
+other software of EVRE AI, Inc. None of these is included in or licensed by
+this repository. Use of the EVRE service is governed by the EVRE Terms of
+Service (https://evre.ai/terms).
+
+1. Use. You may download, install and use the Plugin to connect an AI
+   assistant to the EVRE service. You may change the Plugin for your own
+   internal use with the EVRE service.
+
+2. Redistribution. You may redistribute the Plugin only in unmodified form,
+   with this license included, and only through a plugin directory,
+   marketplace or organization rollout that installs it for use with the EVRE
+   service. You may not sell the Plugin or redistribute a changed version.
+
+3. Directories. EVRE AI, Inc. grants each operator of a plugin directory or
+   marketplace to which EVRE AI, Inc. submits the Plugin a non-exclusive,
+   royalty-free permission to copy, scan, review, display, distribute and run
+   the unmodified Plugin, and to display its documentation and brand assets,
+   as needed to list the Plugin and provide it to its users under that
+   operator's terms with EVRE AI, Inc. This permission ends when EVRE AI, Inc.
+   withdraws the Plugin, except for copies already installed by users.
+
+4. No other use. You may not use the Plugin, in whole or in part, to build,
+   train, test, benchmark or market a product or service that does not use
+   the EVRE service, or to imitate the EVRE service.
+
+5. Trademarks. This license grants no right to use the name "EVRE", the EVRE
+   logo or any other trademark of EVRE AI, Inc., except to identify the
+   unmodified Plugin.
+
+6. Reserved rights. EVRE AI, Inc. keeps all rights not expressly granted in
+   this license. No patent license and no right in the EVRE service, its
+   methods or its results is granted, by implication or otherwise.
+
+7. Termination. This license ends automatically if you break its terms. On
+   termination you must stop using and distributing the Plugin.
+
+8. No warranty. THE PLUGIN IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL EVRE AI, INC. BE
+   LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE PLUGIN OR
+   ITS USE.
+
+Questions about this license: support@evre.ai

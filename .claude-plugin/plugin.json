@@ -1,0 +1,34 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "evre",
+  "displayName": "EVRE",
+  "version": "1.0.0",
+  "description": "Get EVRE's feedback on conversations you had: the moments worth practising, each tied to its exact quote, EVRE's notes and scores by competency, and your progress across conversations.",
+  "author": {
+    "name": "EVRE AI, Inc.",
+    "email": "support@evre.ai",
+    "url": "https://evre.ai"
+  },
+  "homepage": "https://evre.ai",
+  "repository": "https://github.com/evre-ai/evre-claude-plugin",
+  "license": "LicenseRef-EVRE-Plugin-License",
+  "keywords": [
+    "conversation analysis",
+    "communication",
+    "feedback",
+    "meetings",
+    "one-on-one",
+    "sales call",
+    "interview",
+    "negotiation",
+    "difficult conversations",
+    "leadership",
+    "competency",
+    "behavior"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://evre.ai/personal/help",
+  "supportUrl": "https://evre.ai/personal/help",
+  "privacyPolicyUrl": "https://evre.ai/privacy",
+  "termsOfServiceUrl": "https://evre.ai/terms"
+}

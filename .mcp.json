@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "evre": {
+      "type": "http",
+      "url": "https://evre.ai/api/mcp"
+    }
+  }
+}

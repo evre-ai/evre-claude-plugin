@@ -1,0 +1,17 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "evre",
+  "description": "EVRE's plugin for Claude: feedback on conversations you had, from your EVRE account.",
+  "owner": {
+    "name": "EVRE AI, Inc.",
+    "email": "support@evre.ai",
+    "url": "https://evre.ai"
+  },
+  "plugins": [
+    {
+      "name": "evre",
+      "source": "./",
+      "description": "Get EVRE's feedback on conversations you had: the moments worth practising, each tied to its exact quote, EVRE's notes and scores by competency, and your progress across conversations."
+    }
+  ]
+}
