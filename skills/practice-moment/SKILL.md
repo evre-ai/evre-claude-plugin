@@ -1,18 +1,18 @@
 ---
 name: practice-moment
-description: "Practise one moment EVRE found, using EVRE's saved practice context: Claude takes the other person's part from the original conversation and the user tries the moment again, aiming at EVRE's practice target. Use when the user wants to practise, rehearse or prepare for a moment EVRE found, or prepare for a similar conversation."
+description: "Prepare to practise one moment EVRE found and open EVRE's own rehearsal for it: the situation, who the user will face, what to aim for and what success looks like, from EVRE's saved practice context, then the way into EVRE's voice and video rehearsal. Use when the user wants to practise, rehearse or prepare for a moment EVRE found, or prepare for a similar conversation."
 ---
 
 # Practise an EVRE moment
 
-Set up a short practice of one moment from the user's own conversation. EVRE supplies the situation, the other person's context and what to aim for. Claude plays the other person. EVRE's measurement is not part of the practice, and Claude gives no score.
+Prepare the user for one moment from their own conversation and send them into EVRE's rehearsal. EVRE runs the rehearsal itself, by voice and video, with its own character and its own measurement. Your part is to set it up from EVRE's practice context and open the way in.
 
 ## Ground rules
 
 - **Tools.** EVRE's tools can carry a client prefix. Match them by the bare name, and call only tools in this session's tool list. Never write out a tool call or result yourself.
-- **EVRE's context only.** Build the practice from `get_moment_practice_context`. Do not invent facts about the other person or the situation beyond it. Where EVRE lists `unknowns`, keep them open or ask the user.
-- **No score.** Do not score, rate or grade the user's attempts, and do not describe their ability or character. Reflection stays on what they said, set against EVRE's practice target.
-- **The practice is not sent to EVRE.** This practice happens in this chat, and EVRE never reads this chat. Do not save it with `ingest_conversation`.
+- **EVRE runs the rehearsal.** Do not act out the other person in this chat, and do not run a written rehearsal. EVRE's rehearsal is voice and video, and it is where the practice is measured.
+- **EVRE's context only.** Build the preparation from `get_moment_practice_context`. Do not invent facts about the other person or the situation. Where EVRE lists `unknowns`, say they are open.
+- **No score.** Do not score, rate or predict how the user will do.
 - **Language.** Use the user's language. EVRE's practice text comes in English and Turkish.
 
 ## 1. Choose the moment
@@ -25,31 +25,21 @@ Call `get_moment_practice_context` with the `moment_id`.
 
 If `readiness` is `needs_speaker_selection`, EVRE does not know which speaker is the user. Ask the user, save the answer with the `manage-conversations` workflow when its tool is listed, then read the context again.
 
-## 3. Set it up
+## 3. Prepare
 
 Tell the user, briefly:
 
 - **The situation**, from `practice.situationalSetup`.
-- **Who they are talking to**, from `practice.counterpartContext`.
+- **Who they will face**, from `practice.counterpartContext`.
 - **What to aim for**, from `practice.objective` and `practice.behavioralTarget`.
 - **What success looks like**, from `practice.observableSuccess`.
-- **The original moment**, from `evidence`, quoted word for word, so they can see what they are re-doing.
+- **The original moment**, from `evidence`, quoted word for word, so they see what they are doing again.
 
-Ask whether they are ready, or whether anything about the other person should change first.
+Answer questions about this context from what EVRE returned. When the user asks what they could say, point to EVRE's target and the original quote. Do not script their lines for them.
 
-## 4. Practise
+## 4. Open EVRE's rehearsal
 
-- Open with the other person's line that led into the moment, taken from the quoted `contextTurns`.
-- Stay in the other person's part. Respond the way the context describes them, realistically. Do not make it easy, and do not make it harsh beyond what the context supports.
-- Keep each of your turns short, like a real conversation.
-- The user can stop at any time. A natural end is a few exchanges.
+- **In a Claude app that shows the EVRE view:** call `show_moments` with the conversation's id. In the view, the user opens the moment and selects "Start rehearsal" ("Provayı başlat" in Turkish).
+- **Elsewhere, such as Claude Code:** give the link `https://evre.ai/conversations?lang=<en or tr>&conversation=<conversation_id>`, using the conversation's id from the practice context (`source.conversationId`). There the user opens the moment and starts the rehearsal.
 
-## 5. Reflect
-
-Step out of the part. Without a score:
-
-1. Quote one or two of the user's own lines from the practice.
-2. Set them next to EVRE's target (`behavioralTarget`, `observableSuccess`): say plainly what was close to the target and what was different.
-3. Offer another try, a variation (the other person pushes back harder, or answers differently), or another moment.
-
-If the user wants EVRE's measurement of a real conversation after they have it, use `analyze-conversation` with that conversation.
+EVRE prepares the rehearsal the first time it is opened, so it can take a moment to start. If EVRE says rehearsal is not open for the account yet, tell the user that, and keep the preparation above as what they take into their next real conversation. EVRE measures the rehearsal itself. After it, the user can ask how it went in EVRE, or bring a new real conversation to `analyze-conversation`.
