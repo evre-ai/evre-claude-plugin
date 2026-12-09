@@ -2,7 +2,7 @@
 
 EVRE gives you feedback on conversations you had. Give it a meeting transcript, a one-on-one, a sales call, an interview or a message thread. EVRE finds the moments worth practising, ties each one to the exact quote it rests on, and measures the communication behaviour in the conversation by competency. Across conversations it shows where you do what a competency asks and what keeps coming back.
 
-This plugin connects Claude to your EVRE account and adds seven workflows for it. It works in Claude Code and in the Claude apps that support plugins.
+This plugin connects Claude Code to your EVRE account and adds seven workflows for it.
 
 ## What you can do
 
@@ -20,14 +20,20 @@ In Claude Code the workflows run as `/evre:analyze-conversation` and so on. Clau
 
 ## Setup
 
-1. Install the plugin from the Claude directory, or in Claude Code:
+1. Install the plugin in Claude Code. In your shell:
 
-   ```
-   /plugin marketplace add evre-ai/evre-claude-plugin
-   /plugin install evre@evre
+   ```sh
+   claude plugin marketplace add evre-ai/evre-claude-plugin
+   claude plugin install evre@evre
    ```
 
-2. Sign in with your EVRE account when Claude asks. In Claude Code, run `/mcp`, choose `evre` and finish the sign-in in your browser.
+   Or, in a Claude Code session: `/plugin marketplace add evre-ai/evre-claude-plugin`, then `/plugin install evre@evre`.
+
+2. Sign in with your EVRE account. In Claude Code, run `/mcp`, choose the EVRE server (`plugin:evre:evre`) and finish the sign-in in your browser.
+
+If you already added EVRE as a connector in Claude (Settings > Connectors), Claude Code uses that connector and skips the plugin's own copy of the same server. The workflows work with either one, and you do not need to sign in twice.
+
+Claude on the web and the Claude desktop chat use the EVRE connector instead of this plugin: open Settings > Connectors, add a custom connector and enter `https://evre.ai/api/mcp`.
 
 You need an EVRE account. EVRE's personal space is in beta and admits invited members. If your account has no access yet, Claude tells you so, and you can check your access by signing in at [evre.ai](https://evre.ai).
 
@@ -54,7 +60,7 @@ EVRE's feedback is made by an AI service and can be wrong. It describes behaviou
 
 ## Security
 
-Do not report security issues in public GitHub issues. Email support@evre.ai with "Security" in the subject, and include what you found, its impact, the steps to reproduce it and whether it affects this plugin or EVRE's hosted server. We confirm receipt and keep you informed while we investigate.
+Do not report security issues in public GitHub issues. See [SECURITY.md](SECURITY.md).
 
 ## License
 
