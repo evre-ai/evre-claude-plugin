@@ -34,4 +34,4 @@ Every measured conversation counts at once. If the user says a conversation shou
 
 ## 4. Next step
 
-Point to the competency where EVRE shows the most moments that came back, using EVRE's own quotes. Offer `practice-moment` for one of those moments.
+Name one moment that came back, with EVRE's own quote. When EVRE marks it as recurring, say it has come up more than once; do not call it the main, biggest or most important one. Offer `practice-moment` for it.

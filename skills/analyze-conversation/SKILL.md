@@ -1,6 +1,6 @@
 ---
 name: analyze-conversation
-description: "Save a conversation the user provides to EVRE and get EVRE's analysis of it: the moments worth practising, each with its exact quote, and EVRE's notes and score when the account has them. Use when the user pastes, attaches or selects a meeting transcript, one-on-one, sales call, interview, negotiation or message thread and asks how it went, what they could have done better, or for EVRE's feedback."
+description: "Save a conversation the user provides to EVRE and get EVRE's analysis of it: the moments worth practising, each with its exact quote, and EVRE's notes and score when the account has them. Use when the user pastes, attaches or selects a meeting transcript, one-on-one, sales call, interview, negotiation or message thread and asks how it went, how they handled it, what they could have done better, or for EVRE's feedback. Use it even when the user does not name EVRE."
 ---
 
 # Analyze a conversation with EVRE
