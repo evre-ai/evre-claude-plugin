@@ -1,21 +1,27 @@
 ---
 name: manage-conversations
-description: "List the user's saved EVRE conversations, correct a detail EVRE used (which speaker is the user, the kind of conversation and their role, the date), create EVRE's notes again after a correction, and delete a conversation with its results. Use when the user asks what they saved in EVRE, says EVRE got a detail wrong, or asks to remove a conversation."
+description: "List the user's saved EVRE conversations, find one by topic, person or phrase, correct a detail EVRE used (which speaker is the user, the kind of conversation and their role, the date), create EVRE's notes again after a correction, and delete a conversation with its results. Use when the user asks what they saved in EVRE, looks for a past conversation or moment, says EVRE got a detail wrong, or asks to remove a conversation."
 ---
 
 # Manage saved EVRE conversations
 
-List, correct and delete the user's conversations in their EVRE account.
+List, find, correct and delete the user's conversations in their EVRE account.
 
 ## Ground rules
 
 - **Tools.** EVRE's tools can carry a client prefix. Match them by the bare name, and call only tools in this session's tool list. Some appear only for some accounts. When one is missing, say that action is not available on this account and point to `account_url` from `get_analysis_setup`. Never call a tool to test whether it exists, and never write out a tool call or result yourself.
-- **Never guess an id.** Conversation ids come from `list_conversations` or an earlier EVRE result.
+- **Never guess an id.** Conversation ids come from `list_conversations`, `search` or an earlier EVRE result.
 - **Follow `next`.** When a result carries `next`, do what it says.
 
 ## List
 
 Call `list_conversations`. It returns 25 per page and no transcript; pass `offset` for the next page. Show title and date. Do not show internal ids unless the user asks.
+
+## Find
+
+When the user looks for a conversation or a moment by topic, person or phrase ("the salary talk", "where I pushed back on the deadline"), call `search` with their words as `query`. It matches conversation titles, moment titles and quoted evidence, not transcripts. It returns up to 10 documents; pass `nextCursor` back as `cursor` only when the user wants more. Call `fetch` with an `id` exactly as `search` returned it to read one. An id is `conversation:<conversation_id>` or `moment:<moment_id>`; the part after the colon is the id the other tools take. Neither tool calls a model or uses quota.
+
+When `search` finds nothing, say so and offer `list_conversations`.
 
 ## Correct a detail
 

@@ -17,7 +17,7 @@ Find a saved conversation, show EVRE's result for it, and answer the user's ques
 
 ## 1. Find the conversation
 
-When the user names a conversation without its id, call `list_conversations` and match on title and date. It returns 25 per page; pass `offset` for the next page. If more than one could match, show the candidates (title, date) and ask which one. Never guess an id.
+When the user names a conversation without its id, call `search` with their words when that tool is available, else `list_conversations`, and match on title and date. `list_conversations` returns 25 per page; pass `offset` for the next page. If more than one could match, show the candidates (title, date) and ask which one. Never guess an id.
 
 ## 2. Show the result
 
