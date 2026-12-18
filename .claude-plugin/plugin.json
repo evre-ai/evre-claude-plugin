@@ -2,7 +2,7 @@
   "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
   "name": "evre",
   "displayName": "EVRE",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Get EVRE's feedback on conversations you had: the moments worth practising, each tied to its exact quote, EVRE's notes and scores by competency, and your progress across conversations.",
   "author": {
     "name": "EVRE AI, Inc.",

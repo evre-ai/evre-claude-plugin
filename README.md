@@ -35,7 +35,7 @@ If you already added EVRE as a connector in Claude (Settings > Connectors), Clau
 
 Claude on the web and the Claude desktop chat use the EVRE connector instead of this plugin: open Settings > Connectors, add a custom connector and enter `https://evre.ai/api/mcp`.
 
-You need an EVRE account. EVRE's personal space is in beta and admits invited members. If your account has no access yet, Claude tells you so, and you can check your access by signing in at [evre.ai](https://evre.ai).
+You need an EVRE account. EVRE's personal space is in early access and has a limited number of places. If your account has no access yet, Claude tells you so, and you can check your access by signing in at [evre.ai](https://evre.ai).
 
 ## How it works
 
@@ -49,6 +49,8 @@ The plugin contains a connection setting and written workflows. It runs no code 
 
 - EVRE reads only text you choose to give it. It never reads your Claude chat history or Claude's memory.
 - Conversations you save stay in your EVRE account until you delete them. You can delete one by asking Claude, or at evre.ai.
+- **Off unless you turn it on.** EVRE does not use your conversations to improve its service unless you switch on "Help improve EVRE for everyone" in your EVRE settings. Approving analysis does not switch it on. While it is on, EVRE may use de-identified copies of the conversations you save from then on to improve how it analyzes communication, and EVRE's team may review them. EVRE does not use these copies to train AI models without your separate permission. Switching it off stops new copies.
+- EVRE keeps service records that hold no conversation content, such as request counts, timings, versions, tool names and error codes.
 - The plugin sends data only to EVRE's server above. EVRE's [privacy policy](https://evre.ai/privacy) explains what EVRE stores, how its AI service processes it and how long it is kept.
 
 EVRE's feedback is made by an AI service and can be wrong. It describes behaviour in the conversations you give it, not your ability or character. It is not professional, legal, psychological or medical advice.
