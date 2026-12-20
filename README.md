@@ -49,7 +49,7 @@ The plugin contains a connection setting and written workflows. It runs no code 
 
 - EVRE reads only text you choose to give it. It never reads your Claude chat history or Claude's memory.
 - Conversations you save stay in your EVRE account until you delete them. You can delete one by asking Claude, or at evre.ai.
-- **Off unless you turn it on.** "Help improve EVRE for everyone" is off until you switch it on in your EVRE settings. Approving analysis does not switch it on. While it is on, EVRE may use de-identified copies of the conversations you save from then on to improve how it analyzes communication, and EVRE's team may review them. While it is off, EVRE makes no such copies. EVRE does not use these copies to train AI models without your separate permission. Switching it off stops new copies; copies already made stay.
+- **Off unless you turn it on.** "Help us improve EVRE" is off until you switch it on, in your EVRE settings or when EVRE asks after a result. Approving analysis does not switch it on. While it is on, EVRE may use de-identified copies of your new conversations to improve its analysis, and EVRE's team may review them. Earlier conversations are included only if you choose. While it is off, EVRE makes no such copies. EVRE does not use these copies to train AI models without your separate permission. Switching it off stops new copies; copies already made stay.
 - EVRE keeps service records that hold no conversation content, such as request counts, timings, versions, tool names and error codes.
 - The plugin sends data only to EVRE's server above. EVRE's [privacy policy](https://evre.ai/privacy) explains what EVRE stores, how its AI service processes it and how long it is kept.
 
