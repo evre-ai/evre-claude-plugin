@@ -17,7 +17,7 @@ Confirm that EVRE is connected, read the account's access, and send the user to 
 
 Look for a tool whose name is `get_analysis_setup` or ends with it. Say in one short line whether it is in your tool list.
 
-If it is not listed, make no EVRE call. Tell the user that EVRE is not connected in this session, and that they can add EVRE from Claude's directory and sign in with their EVRE account. In Claude Code, when EVRE is added but not signed in, they can sign in from `/mcp`. Do not install anything, run a command or change a setting for them. Sign-in uses OAuth on evre.ai: never ask for a password, API key or token.
+If it is not listed, make no EVRE call. Tell the user that EVRE is not connected in this session, and that they can add the EVRE connector in Claude's settings and sign in with their EVRE account. In Claude Code, when EVRE is added but not signed in, they can sign in from `/mcp`. Do not install anything, run a command or change a setting for them. Sign-in uses OAuth on evre.ai: never ask for a password, API key or token.
 
 ## 2. Read the account
 

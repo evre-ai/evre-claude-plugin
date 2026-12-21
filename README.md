@@ -20,10 +20,10 @@ In Claude Code the workflows run as `/evre:analyze-conversation` and so on. Clau
 
 ## Setup
 
-1. Add EVRE from Claude's directory: the EVRE plugin in Claude Code, or the EVRE connector in Claude on the web and the Claude desktop app.
-2. Sign in with your EVRE account. Sign-in uses OAuth on evre.ai. In Claude Code, open `/mcp`, choose EVRE and finish the sign-in in your browser.
+1. Add the EVRE connector in Claude (Settings > Connectors) and sign in with your EVRE account. Sign-in uses OAuth on evre.ai.
+2. Claude Code uses the connectors of the Claude account you sign in with, so EVRE works there too. If Claude Code asks you to sign in to EVRE, open `/mcp`, choose EVRE and finish the sign-in in your browser.
 
-If you already added EVRE as a connector in Claude, Claude Code uses that connector and skips the plugin's own copy of the same server. The workflows work with either one, and you do not need to sign in twice.
+This repository holds EVRE's workflows for Claude Code. They are not in Claude's plugin directory yet. When Claude Code has both this plugin and the EVRE connector, it uses the connector, and the workflows work with it.
 
 You need an EVRE account. EVRE's personal space is in early access and has a limited number of places. If your account has no access yet, Claude tells you so, and you can check your access by signing in at [evre.ai](https://evre.ai).
 
