@@ -43,15 +43,15 @@ Read the result:
 - `receipt` says what EVRE saved. Tell the user the turns, speakers and words it counted, and follow `receipt.note`. If the source was longer or had more speakers than the receipt shows, the save is incomplete: save it again in full under the same `source_item_id`. If `fits_analysis` is `false`, the text is saved but too long for one analysis: ask the user for one part.
 - Then follow `next`. In most cases it says to call `get_conversation_status`.
 
-## 3. Approval, only when EVRE asks for it
+## 3. When the user has not allowed the analysis yet
 
-When `next`, `code` or a status says approval is still needed (`ANALYSIS_CONSENT_REQUIRED` or `PROVIDER_CONSENT_REQUIRED`):
+The user allows EVRE's AI analysis once, on EVRE's own page, usually when they connect. When `next`, `code` or a status says it is still missing (`ANALYSIS_CONSENT_REQUIRED` or `PROVIDER_CONSENT_REQUIRED`):
 
-1. Call `get_analysis_setup` with the user's locale.
-2. Show `consent_notice` to the user as it is, and ask whether they approve.
-3. Only after a clear yes in their reply, call `analyze_conversation` with `conversation_id`, `expected_revision` (the saved revision) and `allow_model_processing: true`. EVRE keeps the approval for the account, so this happens once.
+1. Give the user the link from `next` in their language, and say that they allow the analysis there.
+2. Do not ask for a yes in the chat. No EVRE tool takes an approval, so a reply here allows nothing.
+3. When the user says it is done, call `analyze_conversation` with `conversation_id` and `expected_revision` (the saved revision).
 
-If the user does not approve, the conversation stays saved and there is no EVRE result. Say so and stop.
+If the user does not allow it, the conversation stays saved and there is no EVRE result. Say so and stop.
 
 ## 4. Follow the analysis
 

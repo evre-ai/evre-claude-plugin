@@ -26,9 +26,8 @@ Call `get_analysis_setup` once with the user's locale. Report only what it retur
 | Field | Tell the user |
 |---|---|
 | `ready` | Whether EVRE can analyse a conversation now. |
-| `consent_required` | When `true`, EVRE still needs the user's approval before it analyses anything. Show `consent_notice` as it is, and say the approval is asked when they save their first conversation. Do not record the approval here. |
+| `consent_required` | When `true`, the user has not allowed EVRE's analysis yet. Give the link from `next` in the user's language and say they allow it there, once. No EVRE tool takes an approval, so do not ask for a yes in the chat. |
 | `quota` | How much of the allowance is used, as numbers. A missing limit is "no limit given", never zero. |
-| `analyzed_by` | `evre` means EVRE's own analysis runs. `own_key` means the user set their own AI provider key on their EVRE account page. The key never passes through Claude; never ask for it. |
 | `account_url` | The page where the user manages access, their key and their saved conversations. Give it as a link. |
 
 If the call fails, give the user what `next` says in plain words. For `PILOT_ACCESS_REQUIRED`, say the account does not have access to EVRE's personal space yet and that they can check their access by signing in at evre.ai. Do not suggest a way around an access decision. Retry at most once, and only for `STORAGE_UNAVAILABLE`.

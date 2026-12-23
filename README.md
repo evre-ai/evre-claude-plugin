@@ -33,13 +33,13 @@ The plugin contains a connection setting and written workflows. It runs no code 
 
 - **Connection.** The plugin points Claude at EVRE's server, `https://evre.ai/api/mcp`, and you sign in with OAuth. The plugin never asks for or stores a password, key or token.
 - **Analysis runs at EVRE.** When you ask for feedback, Claude sends the conversation text you gave to your EVRE account. EVRE analyses it on its own service. The scores, readings, moments and notes come from EVRE, and the workflows tell Claude to pass them on in EVRE's words without adding scores of its own.
-- **Approval.** EVRE analyses a conversation only after your account has approved its analysis. If it has not, Claude shows you EVRE's approval text and waits for your answer.
+- **Approval.** You allow EVRE's AI analysis once, on EVRE's own page, when you connect. Claude cannot allow it for you. If it is missing, Claude gives you the link to evre.ai and your conversation stays saved.
 
 ## Your data
 
 - EVRE reads only text you choose to give it. It never reads your Claude chat history or Claude's memory.
 - Conversations you save stay in your EVRE account until you delete them. You can delete one by asking Claude, or at evre.ai.
-- **Off unless you turn it on.** "Help us improve EVRE" is off until you switch it on, in your EVRE settings or when EVRE asks after a result. Approving analysis does not switch it on. While it is on, EVRE may use de-identified copies of your new conversations to improve its analysis, and EVRE's team may review them. Earlier conversations are included only if you choose. While it is off, EVRE makes no such copies. EVRE does not use these copies to train AI models without your separate permission. Switching it off stops new copies; copies already made stay.
+- **No copies to improve EVRE.** EVRE makes no copies of the conversations you send from Claude to improve EVRE, and does not use them to train AI models. This holds whatever your EVRE settings say.
 - EVRE keeps service records that hold no conversation content, such as request counts, timings, versions, tool names and error codes.
 - The plugin sends data only to EVRE's server above. EVRE's [privacy policy](https://evre.ai/privacy) explains what EVRE stores, how its AI service processes it and how long it is kept.
 
