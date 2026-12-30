@@ -32,7 +32,7 @@ If you also use the EVRE connector, it is the same server and the same account, 
 
 The plugin contains a connection setting and written workflows. It runs no code on your computer and has no hooks.
 
-- **Connection.** The plugin points Claude at EVRE's server, `https://evre.ai/api/mcp`, and you sign in with OAuth. The plugin never asks for or stores a password, key or token.
+- **Connection.** The plugin points Claude at EVRE's server, `https://evre.ai/api/mcp`, and you sign in with OAuth in your browser. The plugin never sees or stores your sign-in details.
 - **You decide what is sent.** Claude sends a conversation to EVRE when you ask for EVRE's feedback. If you only ask how a conversation went, Claude asks you first.
 - **Analysis runs at EVRE.** EVRE analyses the conversation on its own service, with a cloud AI provider that processes it on EVRE's behalf. The scores, readings, moments and notes come from EVRE, and the workflows tell Claude to pass them on in EVRE's words without adding scores of its own.
 - **Approval.** You allow EVRE's AI analysis once, on EVRE's own page, when you connect. Claude cannot allow it for you. If it is missing, Claude gives you the link to evre.ai and your conversation stays saved.
