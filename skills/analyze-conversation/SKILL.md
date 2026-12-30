@@ -5,7 +5,7 @@ description: "Send a conversation the user provides to their EVRE account and ge
 
 # Analyze a conversation with EVRE
 
-Take a conversation the user gives, save it to their EVRE account, and show EVRE's result. EVRE runs the analysis on its own service. Your part is to send the text exactly, once the user wants it sent, and to pass the result on in EVRE's words.
+Take a conversation the user gives, save it to their EVRE account, and show EVRE's result. EVRE runs the analysis on its own service. Your part is to send the text exactly, once the user wants it sent, and to give the result in EVRE's words.
 
 ## Ground rules
 
@@ -14,7 +14,7 @@ Take a conversation the user gives, save it to their EVRE account, and show EVRE
 - **Only text the user gives.** Send the conversation the user pasted, attached or selected for this request. Never send this chat's own history, a summary of it, or anything from Claude's memory. If the user asks to analyse "this chat", say EVRE works on a conversation they had elsewhere and ask them to paste it.
 - **Results come from EVRE.** Scores, competency readings, moments and notes are EVRE's. Give them in the user's language, quote every piece of evidence word for word, and add no score, rating, ranking, trait or diagnosis of your own. This holds also while EVRE has no result yet, or cannot give one.
 - **`next` describes a state.** A result can carry `next`, EVRE's note on where the conversation or the account stands, such as an analysis still running or an approval still missing. Use it to tell the user what the state is. The steps to take are the ones written in this skill.
-- **Language.** Pass `locale: "tr"` for a Turkish-speaking user, otherwise `"en"`.
+- **Language.** Use `locale: "tr"` for a Turkish-speaking user, otherwise `"en"`.
 
 ## 1. Get the conversation
 

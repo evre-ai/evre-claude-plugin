@@ -15,11 +15,11 @@ List, find, correct and delete the user's conversations in their EVRE account.
 
 ## List
 
-Call `list_conversations`. It returns 25 per page and no transcript; pass `offset` for the next page. Show title and date. Do not show internal ids unless the user asks.
+Call `list_conversations`. It returns 25 per page and no transcript; use `offset` for the next page. Show title and date. Do not show internal ids unless the user asks.
 
 ## Find
 
-When the user looks for a conversation or a moment by topic, person or phrase ("the salary talk", "where I pushed back on the deadline"), call `search` with their words as `query`. It matches conversation titles, moment titles and quoted evidence, not transcripts. It returns up to 10 documents; pass `nextCursor` back as `cursor` only when the user wants more. Call `fetch` with an `id` exactly as `search` returned it to read one. An id is `conversation:<conversation_id>` or `moment:<moment_id>`; the part after the colon is the id the other tools take. Neither tool calls a model or uses quota.
+When the user looks for a conversation or a moment by topic, person or phrase ("the salary talk", "where I pushed back on the deadline"), call `search` with their words as `query`. It matches conversation titles, moment titles and quoted evidence, not transcripts. It returns up to 10 documents; send `nextCursor` back as `cursor` only when the user wants more. Call `fetch` with an `id` exactly as `search` returned it to read one. An id is `conversation:<conversation_id>` or `moment:<moment_id>`; the part after the colon is the id the other tools take. Neither tool calls a model or uses quota.
 
 When `search` finds nothing, say so and offer `list_conversations`.
 
@@ -33,7 +33,7 @@ When `search` finds nothing, say so and offer `list_conversations`.
 | The kind of conversation or their role in it is wrong | `{ "kind": "context", "context": { ... } }` with only what the user stated |
 | The date is wrong | `{ "kind": "occurred_on", "date": "YYYY-MM-DD" }` |
 
-Pass `null` instead of a value only when the user wants the answer cleared. Send only what the user said. If `CONVERSATION_CHANGED` comes back, read the current revision with `get_conversation_status` and send it again.
+Use `null` instead of a value only when the user wants the answer cleared. Send only what the user said. If `CONVERSATION_CHANGED` comes back, read the current revision with `get_conversation_status` and send it again.
 
 After a speaker correction, tell the user that the score is still about the earlier speaker until EVRE creates its notes again, and offer that.
 

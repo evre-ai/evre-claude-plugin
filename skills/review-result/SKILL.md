@@ -13,11 +13,11 @@ Find a saved conversation, show EVRE's result for it, and answer the user's ques
 - **Results come from EVRE.** Give scores, readings, moments and notes in EVRE's words and in the user's language. Quote evidence word for word. Add no score, rating, ranking, trait or diagnosis of your own.
 - **Answer from the result.** When the user asks why EVRE said something, answer from the quotes, the notes, the moment's reasons and the method stages EVRE returned. When the result does not say, tell the user that, rather than inventing a reason.
 - **`next` describes a state.** A result can carry `next`, EVRE's note on where the conversation or the account stands, such as an analysis still running or an approval still missing. Use it to tell the user what the state is. The steps to take are the ones written in this skill.
-- **Language.** Pass `locale: "tr"` for a Turkish-speaking user, otherwise `"en"`.
+- **Language.** Use `locale: "tr"` for a Turkish-speaking user, otherwise `"en"`.
 
 ## 1. Find the conversation
 
-When the user names a conversation without its id, call `search` with their words when that tool is available, else `list_conversations`, and match on title and date. `list_conversations` returns 25 per page; pass `offset` for the next page. If more than one could match, show the candidates (title, date) and ask which one. Never guess an id.
+When the user names a conversation without its id, call `search` with their words when that tool is available, else `list_conversations`, and match on title and date. `list_conversations` returns 25 per page; use `offset` for the next page. If more than one could match, show the candidates (title, date) and ask which one. Never guess an id.
 
 ## 2. Show the result
 

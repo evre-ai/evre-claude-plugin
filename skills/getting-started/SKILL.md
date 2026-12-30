@@ -11,7 +11,7 @@ Confirm that EVRE is connected, read the account's access, and send the user to 
 
 - **Tools.** EVRE's tools can carry a client prefix (for example `mcp__plugin_evre_evre__get_analysis_setup` in Claude Code). Match them by the bare name. A tool exists only if it is in this session's tool list. Never write out a tool call or a tool result yourself, and never call a tool to test whether it exists.
 - **Results come from EVRE.** Do not describe a score, rating or reading that EVRE has not returned.
-- **Language.** Answer in the user's language. Pass `locale: "tr"` when the user writes Turkish, otherwise `"en"`.
+- **Language.** Answer in the user's language. Use `locale: "tr"` when the user writes Turkish, otherwise `"en"`.
 
 ## 1. Check the connection
 
