@@ -27,14 +27,14 @@ Call `get_analysis_setup` once with the user's locale. Report only what it retur
 |---|---|
 | `ready` | Whether EVRE can analyse a conversation now. |
 | `consent_required` | When `true`, the user has not allowed EVRE's analysis yet. Give the link from `next` in the user's language and say they allow it there, once. No EVRE tool takes an approval, so do not ask for a yes in the chat. |
-| `quota` | How much of the allowance is used, as numbers. A missing limit is "no limit given", never zero. |
-| `account_url` | The page where the user manages access, their key and their saved conversations. Give it as a link. |
+| `quota` | How many analyses are used, out of how many, and for which period (`window`). A missing limit is "no limit given", never zero. |
+| `account_url` | The page where the user manages their access and their saved conversations. Give it as a link. |
 
-If the call fails, give the user what `next` says in plain words. For `PILOT_ACCESS_REQUIRED`, say the account does not have access to EVRE's personal space yet and that they can check their access by signing in at evre.ai. Do not suggest a way around an access decision. Retry at most once, and only for `STORAGE_UNAVAILABLE`.
+If the call fails, tell the user the reason EVRE gave, in plain words. For `PILOT_ACCESS_REQUIRED`, say the account does not have access to EVRE's personal space yet and that they can check it by signing in at evre.ai. For `NEW_ACCOUNTS_FULL`, say EVRE takes no more new accounts today and that they can try again tomorrow. Do not suggest a way around an access decision. Retry at most once, and only for `STORAGE_UNAVAILABLE`.
 
 ## 3. Explain what EVRE does
 
-In two or three sentences: the user gives EVRE a conversation they had, such as a meeting transcript, a one-on-one, a sales call or a message thread. EVRE saves it to their account, finds the moments worth practising, and measures the communication behaviour in it, each finding tied to an exact quote. EVRE reads only text the user gives it, never this chat's history.
+In two or three sentences: the user gives EVRE a conversation they had, such as a meeting transcript, a one-on-one, a sales call or a message thread. EVRE saves it to their account, finds the moments worth practising, and measures the communication behaviour in it, each finding tied to an exact quote. EVRE receives only the conversation the user asks to send, never this chat's history.
 
 ## 4. Route
 

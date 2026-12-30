@@ -11,7 +11,7 @@ List, find, correct and delete the user's conversations in their EVRE account.
 
 - **Tools.** EVRE's tools can carry a client prefix. Match them by the bare name, and call only tools in this session's tool list. Some appear only for some accounts. When one is missing, say that action is not available on this account and point to `account_url` from `get_analysis_setup`. Never call a tool to test whether it exists, and never write out a tool call or result yourself.
 - **Never guess an id.** Conversation ids come from `list_conversations`, `search` or an earlier EVRE result.
-- **Follow `next`.** When a result carries `next`, do what it says.
+- **`next` describes a state.** A result can carry `next`, EVRE's note on where the conversation or the account stands, such as an analysis still running or an approval still missing. Use it to tell the user what the state is. The steps to take are the ones written in this skill.
 
 ## List
 

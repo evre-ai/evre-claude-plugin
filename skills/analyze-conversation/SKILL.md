@@ -1,18 +1,19 @@
 ---
 name: analyze-conversation
-description: "Save a conversation the user provides to EVRE and get EVRE's analysis of it: the moments worth practising, each with its exact quote, and EVRE's notes and score when the account has them. Use when the user pastes, attaches or selects a meeting transcript, one-on-one, sales call, interview, negotiation or message thread and asks how it went, how they handled it, what they could have done better, or for EVRE's feedback. Use it even when the user does not name EVRE."
+description: "Send a conversation the user provides to their EVRE account and get EVRE's analysis of it: the moments worth practising, each with its exact quote, and EVRE's notes and score. Use when the user asks for EVRE's feedback on a conversation, or gives the transcript of a conversation they had with other people (a meeting, one-on-one, sales call, interview, negotiation or message thread) and asks how they handled it. If the user has not asked for EVRE, the skill asks before anything is sent."
 ---
 
 # Analyze a conversation with EVRE
 
-Take a conversation the user gives, save it to their EVRE account, and show EVRE's result. EVRE runs the analysis on its own service. Your part is to send the text exactly, follow what EVRE says next, and pass the result on in EVRE's words.
+Take a conversation the user gives, save it to their EVRE account, and show EVRE's result. EVRE runs the analysis on its own service. Your part is to send the text exactly, once the user wants it sent, and to pass the result on in EVRE's words.
 
 ## Ground rules
 
 - **Tools.** EVRE's tools can carry a client prefix. Match them by the bare name, and call only tools in this session's tool list. Never write out a tool call or result yourself.
+- **The user decides what is sent.** When the user asked for EVRE, by name or by choosing this skill, that is the request to send the conversation. When they only gave a conversation and asked how it went, ask first in one short question whether to send it to their EVRE account for analysis, and call no EVRE tool with the text before they say yes. If they say no, answer their question without EVRE and do not offer it again for this conversation.
 - **Only text the user gives.** Send the conversation the user pasted, attached or selected for this request. Never send this chat's own history, a summary of it, or anything from Claude's memory. If the user asks to analyse "this chat", say EVRE works on a conversation they had elsewhere and ask them to paste it.
 - **Results come from EVRE.** Scores, competency readings, moments and notes are EVRE's. Give them in the user's language, quote every piece of evidence word for word, and add no score, rating, ranking, trait or diagnosis of your own. This holds also while EVRE has no result yet, or cannot give one.
-- **Follow `next`.** When a result carries `next`, do what it says. It is EVRE's instruction for that exact state.
+- **`next` describes a state.** A result can carry `next`, EVRE's note on where the conversation or the account stands, such as an analysis still running or an approval still missing. Use it to tell the user what the state is. The steps to take are the ones written in this skill.
 - **Language.** Pass `locale: "tr"` for a Turkish-speaking user, otherwise `"en"`.
 
 ## 1. Get the conversation
@@ -25,7 +26,7 @@ Optional details make the result better. Ask for them only when they are unclear
 - **What the user wanted from the conversation** (`goal`), in their words.
 - **When it happened** (`occurred_at`): only when the user or the text states it. Never guess a date.
 
-When the speakers are unclear, or the user wants to see what EVRE will read before saving, call `inspect_conversation` with the same fields. It saves nothing and calls no model. Tell the user the speakers and turns it found.
+When the speakers are unclear, or the user wants to see what EVRE will read before saving, call `inspect_conversation` with the same fields. EVRE reads the text, saves nothing and calls no model. Tell the user the speakers and turns it found.
 
 Keep the text as given. Do not shorten, translate, clean up or reorder it. When the source has speaker labels per line, you may also send `segments` (one entry per turn, `speaker` and `text`); otherwise send `transcript` only. A save takes up to 2 MB. If the text is larger, ask the user for one part, such as one meeting.
 
@@ -40,8 +41,8 @@ Call `ingest_conversation` with:
 Read the result:
 
 - `duplicate: true` means this text is already saved. EVRE keeps its existing result.
-- `receipt` says what EVRE saved. Tell the user the turns, speakers and words it counted, and follow `receipt.note`. If the source was longer or had more speakers than the receipt shows, the save is incomplete: save it again in full under the same `source_item_id`. If `fits_analysis` is `false`, the text is saved but too long for one analysis: ask the user for one part.
-- Then follow `next`. In most cases it says to call `get_conversation_status`.
+- `receipt` says what EVRE saved. Tell the user the turns, speakers and words it counted, and compare them with the source. If the source was longer or had more speakers than the receipt shows, the save is incomplete: save it again in full under the same `source_item_id`. If `fits_analysis` is `false`, the text is saved but too long for one analysis: ask the user for one part.
+- If the approval is missing, go to step 3. If the text was saved but EVRE could not start the analysis, tell the user the reason EVRE gave and stop. Otherwise go to step 4.
 
 ## 3. When the user has not allowed the analysis yet
 
@@ -57,10 +58,10 @@ If the user does not allow it, the conversation stays saved and there is no EVRE
 
 Call `get_conversation_status` with the `conversation_id`.
 
-- **In progress or queued.** Tell the user EVRE is analysing it and, if `queued`, that it starts by itself after the account's running analysis. Call `get_conversation_status` again when the user asks, or once more after a short wait. Do not call `analyze_conversation` again for a running or queued analysis.
+- **In progress or queued.** Tell the user EVRE is analysing it. If `queued`, say that it starts by itself after the account's running analysis. If `waitsUntil` is given, say that EVRE is full for today and the analysis starts by itself after that time. Call `get_conversation_status` again when the user asks, or once more after a short wait. Do not call `analyze_conversation` again for a running or queued analysis.
 - **Completed.** In a Claude app that shows the EVRE view, the view shows the result and fills in by itself. Give a short lead-in using the moment titles it returned, then stop. Where no EVRE view is shown, as in Claude Code, call `get_conversation_result` with the locale and give the result as described in step 5. The result's `view` field is set the same way in every client, so it does not prove a view appeared: decide by whether your client shows EVRE views.
 - **Notes and score still being prepared.** The moments come first. While the status reports the measurement stage as pending or running, say the notes and score are being prepared.
-- **Failed or refused.** Tell the user what `next` says. Offer one new try with `analyze_conversation` when `next` says a new try can work. Never fill the gap with your own assessment.
+- **Failed or refused.** Tell the user the reason EVRE gave. When EVRE says a new try can work, offer one, and call `analyze_conversation` once if the user wants it. Never fill the gap with your own assessment.
 
 ## 5. Give the result
 

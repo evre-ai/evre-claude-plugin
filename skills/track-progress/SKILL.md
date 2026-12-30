@@ -22,6 +22,8 @@ Look for `get_development_summary` in your tool list. If it is not listed, the s
 
 Call `get_development_summary`. It calls no model and uses no quota.
 
+The full summary is part of EVRE's paid plans. The free plan includes one short version, once. If the call returns `PLAN_REQUIRED`, say that this account's plan does not include the full summary and that the short one was already given, and offer to go through single results with `review-result`.
+
 If it says there is nothing yet, tell the user the summary fills in as EVRE measures their saved conversations, and offer `analyze-conversation`.
 
 ## 3. Present it
