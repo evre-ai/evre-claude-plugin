@@ -16,11 +16,11 @@ This plugin connects Claude to your EVRE account and adds seven workflows for it
 | "Delete the interview I saved yesterday." | `manage-conversations` |
 | "Is EVRE connected? How much of my allowance is left?" | `getting-started` |
 
-In Claude Code the workflows run as `/evre:analyze-conversation` and so on. Claude also picks them up by itself when your request fits.
+Claude picks the workflow that fits your request. In Claude Code you can also start one by its name.
 
 ## Setup
 
-1. Connect EVRE when Claude asks, and sign in with your EVRE account in your browser. In Claude Code, open `/mcp`, choose EVRE and finish the sign-in. Sign-in uses OAuth on evre.ai.
+1. Connect EVRE when Claude asks, and sign in with your EVRE account in your browser. In Claude Code, choose EVRE in the list of MCP servers and finish the sign-in. Sign-in uses OAuth on evre.ai.
 2. Allow EVRE's AI analysis once, on EVRE's own page.
 3. Give Claude a conversation and ask for EVRE's feedback on it.
 
@@ -30,7 +30,7 @@ If you also use the EVRE connector, it is the same server and the same account, 
 
 ## How it works
 
-The plugin contains a connection setting and written workflows. It runs no code on your computer and has no hooks.
+The plugin contains the connection to EVRE's server and written workflows. It runs no code on your computer.
 
 - **Connection.** The plugin points Claude at EVRE's server, `https://evre.ai/api/mcp`, and you sign in with OAuth in your browser. The plugin never sees or stores your sign-in details.
 - **You decide what is sent.** Claude sends a conversation to EVRE when you ask for EVRE's feedback. If you only ask how a conversation went, Claude asks you first.
@@ -50,7 +50,7 @@ EVRE's feedback is made by an AI service and can be wrong. It describes behaviou
 
 ## If something does not work
 
-- **EVRE is not connected.** Connect it in Claude's settings, or with `/mcp` in Claude Code, and sign in again.
+- **EVRE is not connected.** Connect it in Claude's settings, or in the list of MCP servers in Claude Code, and sign in again.
 - **The analysis does not start.** Ask Claude "Is EVRE connected?". It tells you whether the approval is missing or the allowance is used up.
 - **EVRE took the wrong speaker as you.** Tell Claude which speaker you are and ask for a new score.
 

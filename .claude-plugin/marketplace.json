@@ -1,5 +1,4 @@
 {
-  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
   "name": "evre",
   "description": "EVRE's plugin for Claude: feedback on conversations you had, from your EVRE account.",
   "owner": {

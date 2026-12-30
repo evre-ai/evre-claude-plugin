@@ -9,7 +9,7 @@ Confirm that EVRE is connected, read the account's access, and send the user to 
 
 ## Ground rules
 
-- **Tools.** EVRE's tools can carry a client prefix (for example `mcp__plugin_evre_evre__get_analysis_setup` in Claude Code). Match them by the bare name. A tool exists only if it is in this session's tool list. Never write out a tool call or a tool result yourself, and never call a tool to test whether it exists.
+- **Tools.** EVRE's tools can carry a client prefix. Match them by the bare name. A tool exists only if it is in this session's tool list. Never write out a tool call or a tool result yourself, and never call a tool to test whether it exists.
 - **Results come from EVRE.** Do not describe a score, rating or reading that EVRE has not returned.
 - **Language.** Answer in the user's language. Use `locale: "tr"` when the user writes Turkish, otherwise `"en"`.
 
@@ -17,7 +17,7 @@ Confirm that EVRE is connected, read the account's access, and send the user to 
 
 Look for a tool whose name is `get_analysis_setup` or ends with it. Say in one short line whether it is in your tool list.
 
-If it is not listed, make no EVRE call. Tell the user that EVRE is not connected in this session, and that they can add the EVRE connector in Claude's settings and sign in with their EVRE account. In Claude Code, when EVRE is added but not signed in, they can sign in from `/mcp`. Do not install anything, run a command or change a setting for them. Sign-in uses OAuth on evre.ai, in the user's own browser: never ask for sign-in details in the chat.
+If it is not listed, make no EVRE call. Tell the user that EVRE is not connected in this session, and that they can add the EVRE connector in Claude's settings and sign in with their EVRE account. In Claude Code, when EVRE is added but not signed in, they can sign in from the list of MCP servers. Connecting is the user's own step: do not do any part of it for them. Sign-in uses OAuth on evre.ai, in the user's own browser: never ask for sign-in details in the chat.
 
 ## 2. Read the account
 

@@ -41,6 +41,6 @@ Answer questions about this context from what EVRE returned. When the user asks 
 
 ## 4. Open EVRE's simulation
 
-The simulation starts on evre.ai, not in the EVRE view in the chat. Give the link `https://evre.ai/conversations?lang=<en or tr>&conversation=<conversation_id>`, using the conversation's id from the practice context (`source.conversationId`). There the user opens the moment, selects "Create practice" ("Pratik oluştur" in Turkish) and, when it is ready, "Start simulation" ("Simülasyonu başlat").
+The simulation starts on evre.ai, not in the EVRE view in the chat. Give the user a link to `https://evre.ai/conversations` with two query parameters: `lang`, which is `en` or `tr`, and `conversation`, which is the conversation's id from the practice context (`source.conversationId`). There the user opens the moment, selects "Create practice" ("Pratik oluştur" in Turkish) and, when it is ready, "Start simulation" ("Simülasyonu başlat").
 
 EVRE prepares the practice the first time, so it can take a moment. The page shows what a practice uses from the account's allowance. If the page says practice is not open for the account, tell the user to keep the preparation above for their next real conversation. EVRE measures the simulation itself. After it, the user can ask how it went in EVRE, or bring a new real conversation to `analyze-conversation`.
